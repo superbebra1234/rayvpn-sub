@@ -1,20 +1,76 @@
 {
-  "updated_at": "2026-12-05 13:05 UTC",
-  "count": 2,
+  "updated_at": "2026-12-05 13:11 UTC",
+  "count": 10,
   "nodes": [
     {
-      "country": "🇺🇸 США (Discord + Gemini + Antigravity)",
-      "gl": "US",
-      "ping_ms": 439,
-      "network": "TCP",
-      "sni": "vpn-4b16.al1.wcloud.pw"
+      "country": "✨ Gemini+AG+DS • 🇩🇪 Германия",
+      "gl": "DE",
+      "ping_ms": 761,
+      "network": "GRPC",
+      "sni": "c2a3fcg.de27.hopnode.icu"
     },
     {
-      "country": "🇭🇷 Хорватия (Discord + Gemini + Antigravity)",
-      "gl": "HR",
-      "ping_ms": 1041,
+      "country": "✨ Gemini+AG+DS • 🇩🇪 Германия",
+      "gl": "DE",
+      "ping_ms": 782,
       "network": "TCP",
-      "sni": "eu124.cdn77.icu"
+      "sni": "c3c488t.de27.hopnode.icu"
+    },
+    {
+      "country": "✨ Gemini+AG+DS • 🇬🇧 Британия",
+      "gl": "GB",
+      "ping_ms": 2612,
+      "network": "TCP",
+      "sni": "bdc5a0t.lt3.h1clayd.click"
+    },
+    {
+      "country": "🎮 Discord+YT • 🇳🇱 Нидерланды",
+      "gl": "NL",
+      "ping_ms": 1609,
+      "network": "TCP",
+      "sni": "5d0319t.nl7.h1clayd.click"
+    },
+    {
+      "country": "🎮 Discord+YT • 🇩🇪 Германия",
+      "gl": "DE",
+      "ping_ms": 3756,
+      "network": "TCP",
+      "sni": "noda2.worldfly.io"
+    },
+    {
+      "country": "🎮 Discord+YT • 🇩🇪 Германия",
+      "gl": "DE",
+      "ping_ms": 3850,
+      "network": "TCP",
+      "sni": "5da0f2t.de40.hopnode.icu"
+    },
+    {
+      "country": "🎮 Discord+YT • 🇵🇱 Польша",
+      "gl": "PL",
+      "ping_ms": 3863,
+      "network": "GRPC",
+      "sni": "85d9e9g.pl17.hopnode.icu"
+    },
+    {
+      "country": "🎮 Discord+YT • 🌍 EU",
+      "gl": "EU",
+      "ping_ms": 5690,
+      "network": "TCP",
+      "sni": "no1.nfnpx.online"
+    },
+    {
+      "country": "🎮 Discord+YT • 🇵🇱 Польша",
+      "gl": "PL",
+      "ping_ms": 6022,
+      "network": "TCP",
+      "sni": "ae1.nfnpx.online"
+    },
+    {
+      "country": "🎮 Discord+YT • 🌍 EU",
+      "gl": "EU",
+      "ping_ms": 6766,
+      "network": "TCP",
+      "sni": "by1.nfnpx.online"
     }
   ]
 }

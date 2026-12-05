@@ -274,7 +274,8 @@ def main() -> None:
         print("Нет доступных TCP-узлов, выхожу.")
         sys.exit(1)
 
-    verified: list[tuple[int, str, dict]] = []
+    gemini_verified: list[tuple[int, str, dict]] = []
+    discord_verified: list[tuple[int, str, dict]] = []
     batch_size = 110
     for b_start in range(0, len(top), batch_size):
         batch = top[b_start : b_start + batch_size]
@@ -301,7 +302,7 @@ def main() -> None:
             )
             time.sleep(1.2)
 
-            def check_antigravity_gemini(idx_srv: tuple[int, dict]):
+            def check_node(idx_srv: tuple[int, dict]):
                 idx, s = idx_srv
                 port = base_port + idx
                 op = urllib.request.build_opener(
@@ -309,81 +310,104 @@ def main() -> None:
                 )
                 ua = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0 Safari/537.36"}
                 try:
-                    # 1. Проверяем реальный регион Google (GL), чтобы Gemini и модели не банили по гео
-                    req_yt = urllib.request.Request("https://www.youtube.com/?hl=en", headers=ua)
-                    with op.open(req_yt, timeout=8) as r:
-                        html = r.read(140000).decode("utf-8", errors="ignore")
-                    m = re.search(r'"GL"\s*:\s*"([A-Z]{2})"', html) or re.search(r'"countryCode"\s*:\s*"([A-Z]{2})"', html)
-                    gl = m.group(1) if m else "??"
-                    if gl in BLOCKED_GOOGLE_GL:
-                        return None
-
-                    # 2. Проверяем доступность Gemini web
-                    req_gm = urllib.request.Request("https://gemini.google.com/app", headers=ua)
-                    with op.open(req_gm, timeout=8) as r:
-                        g_url = r.geturl()
-                        g_body = r.read(50000).decode("utf-8", errors="ignore")
-                    if "/faq" in g_url or "unsupported" in g_url or "isn't currently supported" in g_body:
-                        return None
-
-                    # 3. Проверяем эндпоинт Antigravity (daily-cloudcode-pa.googleapis.com)
-                    t1 = time.perf_counter()
-                    try:
-                        op.open(urllib.request.Request("https://daily-cloudcode-pa.googleapis.com", headers=ua), timeout=7)
-                    except urllib.error.HTTPError as e:
-                        if e.code >= 500:
-                            return None
-
-                    # 4. Проверяем доступность Discord (gateway)
+                    # 1. Быстрая проверка Discord (обязательна для всех серверов!)
+                    t0 = time.perf_counter()
                     req_dc = urllib.request.Request("https://discord.com/api/v10/gateway", headers=ua)
-                    with op.open(req_dc, timeout=8) as r_dc:
+                    with op.open(req_dc, timeout=6) as r_dc:
                         dc_body = r_dc.read(512).decode("utf-8", errors="ignore")
                     if "gateway.discord.gg" not in dc_body:
                         return None
+                    dc_ms = int((time.perf_counter() - t0) * 1000)
 
-                    ms = int((time.perf_counter() - t1) * 1000)
-                    return (ms, gl, s)
+                    # 2. Узнаём страну через Cloudflare trace (быстро)
+                    loc = "EU"
+                    try:
+                        tr = op.open(urllib.request.Request("https://www.cloudflare.com/cdn-cgi/trace", headers=ua), timeout=4).read().decode()
+                        loc = dict(ln.split("=", 1) for ln in tr.splitlines() if "=" in ln).get("loc", "EU")
+                    except Exception:
+                        pass
+
+                    # 3. Проверяем, подходит ли сервер также для Gemini + Antigravity (Google GL != RU/BY)
+                    is_gemini = False
+                    gl = loc
+                    try:
+                        req_yt = urllib.request.Request("https://www.youtube.com/?hl=en", headers=ua)
+                        with op.open(req_yt, timeout=6) as r:
+                            html = r.read(140000).decode("utf-8", errors="ignore")
+                        m = re.search(r'"GL"\s*:\s*"([A-Z]{2})"', html) or re.search(r'"countryCode"\s*:\s*"([A-Z]{2})"', html)
+                        g_loc = m.group(1) if m else "??"
+                        if g_loc not in BLOCKED_GOOGLE_GL:
+                            try:
+                                op.open(urllib.request.Request("https://daily-cloudcode-pa.googleapis.com", headers=ua), timeout=5)
+                                is_gemini = True
+                                gl = g_loc
+                            except urllib.error.HTTPError as e:
+                                if e.code < 500:
+                                    is_gemini = True
+                                    gl = g_loc
+                    except Exception:
+                        pass
+
+                    return (is_gemini, dc_ms, gl, s)
                 except Exception:
                     return None
 
             try:
-                with concurrent.futures.ThreadPoolExecutor(max_workers=28) as ex:
-                    batch_ok = [r for r in ex.map(check_antigravity_gemini, enumerate(batch)) if r is not None]
-                    verified.extend(batch_ok)
+                with concurrent.futures.ThreadPoolExecutor(max_workers=35) as ex:
+                    for res in ex.map(check_node, enumerate(batch)):
+                        if res is None:
+                            continue
+                        is_gemini, ms, gl, s = res
+                        if is_gemini:
+                            gemini_verified.append((ms, gl, s))
+                        else:
+                            discord_verified.append((ms, gl, s))
             finally:
                 proc.terminate()
                 try:
                     proc.wait(3)
                 except Exception:
                     proc.kill()
-        if len(verified) >= 12:
+        if len(gemini_verified) >= 4 and len(discord_verified) >= 10:
             break
 
-    verified.sort(key=lambda x: x[0])
-    by_host: dict[str, tuple[int, str, dict]] = {}
-    for ms, gl, s in verified:
-        if s["address"] not in by_host:
-            by_host[s["address"]] = (ms, gl, s)
-        if len(by_host) >= 15:
+    gemini_verified.sort(key=lambda x: x[0])
+    discord_verified.sort(key=lambda x: x[0])
+
+    final_entries: list[tuple[bool, int, str, dict]] = []
+    seen_out: set[str] = set()
+    for ms, gl, s in gemini_verified:
+        if s["address"] not in seen_out:
+            seen_out.add(s["address"])
+            final_entries.append((True, ms, gl, s))
+        if len(final_entries) >= 5:
+            break
+    dc_added = 0
+    for ms, gl, s in discord_verified:
+        if s["address"] not in seen_out:
+            seen_out.add(s["address"])
+            final_entries.append((False, ms, gl, s))
+            dc_added += 1
+        if dc_added >= 10:
             break
 
-    final = list(by_host.values())
-    print(f"[4/4] Проверено и отобрано серверов для Antigravity + Gemini: {len(final)}")
-    if not final:
+    print(f"[4/4] Отобрано серверов: {len(final_entries)} (Gemini+AG+DS: {len(final_entries) - dc_added}, быстрых для Discord: {dc_added})")
+    if not final_entries:
         print("Не найдено ни одного подходящего сервера — оставляю старую подписку без изменений.")
         sys.exit(0)
 
     vless_lines: list[str] = []
-    for idx, (ms, gl, s) in enumerate(final, 1):
+    for idx, (is_gm, ms, gl, s) in enumerate(final_entries, 1):
         country = COUNTRY_NAMES.get(gl, f"🌍 {gl}")
-        name = f"✨ Gemini+AG+DS • {country} #{idx} ({ms}мс)"
+        prefix = "✨ Gemini+AG+DS" if is_gm else "🎮 Discord+YT"
+        name = f"{prefix} • {country} #{idx} ({ms}мс)"
         link = to_vless_link(s, name)
         vless_lines.append(link)
-        print(f"  #{idx:2d} | {ms:4d}ms | Google={gl} | {s['address']}:{s['port']} | SNI={s['sni']}")
+        print(f"  #{idx:2d} | {prefix:14s} | {ms:4d}ms | {gl} | {s['address']}:{s['port']}")
 
-    title_b64 = base64.b64encode("⚡ Antigravity + Gemini + DS (∞)".encode("utf-8")).decode("ascii")
+    title_b64 = base64.b64encode("⚡ Discord + Antigravity + Gemini (∞)".encode("utf-8")).decode("ascii")
     announce_b64 = base64.b64encode(
-        "Бесплатная безлимитная подписка (∞) для Discord, Antigravity и Gemini AI в РФ/СНГ. На ПК включи TUN-режим в Happ!".encode("utf-8")
+        "Бесплатная безлимитная подписка (∞) для Discord, YouTube, Antigravity и Gemini AI. На ПК включи TUN-режим в Happ!".encode("utf-8")
     ).decode("ascii")
 
     # total=0 и expire=0 в Happ отображаются как ∞ (безлимит по ГБ и бессрочно)
@@ -403,16 +427,16 @@ def main() -> None:
     # Сохраняем JSON-статус для красивой страницы приглашения друзей (docs/index.html)
     status_data = {
         "updated_at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
-        "count": len(final),
+        "count": len(final_entries),
         "nodes": [
             {
-                "country": COUNTRY_NAMES.get(gl, f"🌍 {gl}"),
+                "country": f"{'✨ Gemini+AG+DS' if is_gm else '🎮 Discord+YT'} • {COUNTRY_NAMES.get(gl, f'🌍 {gl}')}",
                 "gl": gl,
                 "ping_ms": ms,
                 "network": s["network"].upper(),
                 "sni": s["sni"],
             }
-            for ms, gl, s in final
+            for is_gm, ms, gl, s in final_entries
         ],
     }
     (SUB_DIR / "status.json").write_text(json.dumps(status_data, ensure_ascii=False, indent=2), encoding="utf-8")
