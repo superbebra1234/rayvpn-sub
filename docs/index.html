@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚡ RayVPN — Бесплатная подписка Happ (Antigravity + Gemini)</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #111827;
+      --card2: #1e293b;
+      --border: #1f2937;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --emerald: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .wrap { width: 100%; max-width: 680px; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, .15);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, .35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 15px; line-height: 1.5; margin-bottom: 20px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat b { display: block; font-size: 20px; color: var(--text); margin-bottom: 2px; }
+    .stat span { font-size: 12px; color: var(--muted); }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .btn {
+      flex: 1;
+      min-width: 200px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      color: #fff;
+      transition: .15s;
+    }
+    .btn-primary { background: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-emerald { background: var(--emerald); }
+    .btn-emerald:hover { background: #059669; }
+    .url-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      word-break: break-all;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 18px; margin-bottom: 12px; }
+    .node {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .ping { color: var(--emerald); font-weight: 700; }
+    ol { padding-left: 20px; color: #cbd5e1; line-height: 1.7; font-size: 14px; }
+    li { margin-bottom: 6px; }
+    code {
+      background: var(--card2);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--emerald);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">● Работает в РФ и СНГ • VLESS + Reality</div>
+      <h1>⚡ Antigravity + Gemini VPN</h1>
+      <p class="sub">
+        Бесплатная автообновляемая подписка для <b>Happ</b> (Windows, Android, iOS, macOS).
+        Все серверы проверены на обход ТСПУ РКН, работу <b>Google Antigravity</b> и моделей <b>Gemini AI</b>.
+      </p>
+
+      <div class="stats">
+        <div class="stat"><b>∞ ГБ</b><span>Безлимитный трафик</span></div>
+        <div class="stat"><b id="nodeCount">—</b><span>Живых серверов</span></div>
+        <div class="stat"><b>3 ч</b><span>Автообновление</span></div>
+      </div>
+
+      <div class="btns">
+        <a id="happBtn" class="btn btn-emerald" href="#">📲 Добавить в Happ (1 клик)</a>
+        <button id="copyBtn" class="btn btn-primary" type="button">📋 Скопировать ссылку подписки</button>
+      </div>
+
+      <div class="url-box" id="subUrl">Загрузка ссылки...</div>
+    </div>
+
+    <div class="card">
+      <h2>🌍 Активные серверы (<span id="updatedAt">обновляется</span>)</h2>
+      <div id="nodesList">Загрузка списка серверов...</div>
+    </div>
+
+    <div class="card">
+      <h2>🚀 Как подключить (для друзей и себя)</h2>
+      <ol>
+        <li>Скачай <b>Happ</b> (App Store, Google Play, Windows или macOS).</li>
+        <li>Нажми зелёную кнопку <b>«📲 Добавить в Happ»</b> выше (или скопируй ссылку и в Happ нажми <code>+</code> → <code>Вставить из буфера</code>).</li>
+        <li><b>Важно для Antigravity на Windows:</b> в настройках Happ включи режим <b>TUN</b> (системный VPN-адаптер), затем перезапусти Antigravity — так движок <code>language_server.exe</code> и модели Gemini заработают без ошибки региона.</li>
+        <li>Подписка бесконечная (<code>∞</code>) и обновляется автоматически каждые 3 часа — этой страницей можно свободно делиться с друзьями!</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Ссылка подписки скопирована!</div>
+
+  <script>
+    function detectSubUrl() {
+      const host = location.hostname;
+      const parts = location.pathname.split("/").filter(Boolean);
+      // Если открыто на GitHub Pages: https://<user>.github.io/<repo>/
+      if (host.endsWith(".github.io") && parts.length >= 1) {
+        const user = host.replace(".github.io", "");
+        const repo = parts[0];
+        return {
+          sub: `https://cdn.jsdelivr.net/gh/${user}/${repo}@main/sub/happ-gemini.txt`,
+          status: `https://cdn.jsdelivr.net/gh/${user}/${repo}@main/sub/status.json`,
+        };
+      }
+      // Локальный или кастомный хостинг
+      const base = location.href.replace(/\/docs\/.*$/, "").replace(/\/[^/]*$/, "");
+      return {
+        sub: `${base}/sub/happ-gemini.txt`,
+        status: `${base}/sub/status.json`,
+      };
+    }
+
+    const urls = detectSubUrl();
+    document.getElementById("subUrl").textContent = urls.sub;
+    document.getElementById("happBtn").href = "happ://add/" + urls.sub;
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(urls.sub);
+        const t = document.getElementById("toast");
+        t.style.display = "block";
+        setTimeout(() => (t.style.display = "none"), 2200);
+      } catch {
+        prompt("Скопируй ссылку подписки для Happ:", urls.sub);
+      }
+    });
+
+    fetch(urls.status)
+      .then((r) => r.json())
+      .then((data) => {
+        document.getElementById("nodeCount").textContent = data.count || 0;
+        document.getElementById("updatedAt").textContent = data.updated_at || "";
+        const box = document.getElementById("nodesList");
+        box.innerHTML = "";
+        (data.nodes || []).forEach((n, i) => {
+          const el = document.createElement("div");
+          el.className = "node";
+          el.innerHTML = `<span><b>#${i + 1}</b> ${n.country} • ${n.network} Reality</span><span class="ping">● ${n.ping_ms} мс</span>`;
+          box.appendChild(el);
+        });
+      })
+      .catch(() => {
+        document.getElementById("nodesList").textContent = "Открой страницу через GitHub Pages, чтобы видеть живой статус серверов.";
+      });
+  </script>
+</body>
+</html>

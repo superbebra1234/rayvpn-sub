@@ -1,0 +1,27 @@
+{
+  "updated_at": "2026-12-05 12:05 UTC",
+  "count": 3,
+  "nodes": [
+    {
+      "country": "🇪🇪 Эстония",
+      "gl": "EE",
+      "ping_ms": 151,
+      "network": "GRPC",
+      "sni": "es.vilarisvpn.com"
+    },
+    {
+      "country": "🇺🇸 США",
+      "gl": "US",
+      "ping_ms": 940,
+      "network": "TCP",
+      "sni": "vpn-4b16.al1.wcloud.pw"
+    },
+    {
+      "country": "🇭🇷 Хорватия",
+      "gl": "HR",
+      "ping_ms": 1847,
+      "network": "TCP",
+      "sni": "eu124.cdn77.icu"
+    }
+  ]
+}
