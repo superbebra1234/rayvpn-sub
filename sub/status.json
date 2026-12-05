@@ -1,76 +1,41 @@
 {
-  "updated_at": "2026-12-05 13:11 UTC",
-  "count": 10,
+  "updated_at": "2026-12-05 13:34 UTC",
+  "count": 5,
   "nodes": [
     {
-      "country": "✨ Gemini+AG+DS • 🇩🇪 Германия",
-      "gl": "DE",
-      "ping_ms": 761,
-      "network": "GRPC",
-      "sni": "c2a3fcg.de27.hopnode.icu"
+      "country": "✨ Gemini+AG+DS • 🌍 ZA",
+      "gl": "ZA",
+      "ping_ms": 1251,
+      "network": "TCP",
+      "sni": "af2.cdn77.icu"
     },
     {
-      "country": "✨ Gemini+AG+DS • 🇩🇪 Германия",
-      "gl": "DE",
-      "ping_ms": 782,
+      "country": "✨ Gemini+AG+DS • 🇸🇪 Швеция",
+      "gl": "SE",
+      "ping_ms": 1387,
       "network": "TCP",
-      "sni": "c3c488t.de27.hopnode.icu"
+      "sni": "6d0d3ct.se5.h1clayd.shop"
     },
     {
-      "country": "✨ Gemini+AG+DS • 🇬🇧 Британия",
-      "gl": "GB",
-      "ping_ms": 2612,
+      "country": "🎮 Discord+YT • 🌍 BA",
+      "gl": "BA",
+      "ping_ms": 762,
       "network": "TCP",
-      "sni": "bdc5a0t.lt3.h1clayd.click"
-    },
-    {
-      "country": "🎮 Discord+YT • 🇳🇱 Нидерланды",
-      "gl": "NL",
-      "ping_ms": 1609,
-      "network": "TCP",
-      "sni": "5d0319t.nl7.h1clayd.click"
-    },
-    {
-      "country": "🎮 Discord+YT • 🇩🇪 Германия",
-      "gl": "DE",
-      "ping_ms": 3756,
-      "network": "TCP",
-      "sni": "noda2.worldfly.io"
-    },
-    {
-      "country": "🎮 Discord+YT • 🇩🇪 Германия",
-      "gl": "DE",
-      "ping_ms": 3850,
-      "network": "TCP",
-      "sni": "5da0f2t.de40.hopnode.icu"
+      "sni": "eu124.cdn77.icu"
     },
     {
       "country": "🎮 Discord+YT • 🇵🇱 Польша",
       "gl": "PL",
-      "ping_ms": 3863,
-      "network": "GRPC",
-      "sni": "85d9e9g.pl17.hopnode.icu"
+      "ping_ms": 808,
+      "network": "TCP",
+      "sni": "hub.zadonat.net"
     },
     {
-      "country": "🎮 Discord+YT • 🌍 EU",
-      "gl": "EU",
-      "ping_ms": 5690,
+      "country": "🎮 Discord+YT • 🇩🇪 Германия",
+      "gl": "DE",
+      "ping_ms": 1066,
       "network": "TCP",
-      "sni": "no1.nfnpx.online"
-    },
-    {
-      "country": "🎮 Discord+YT • 🇵🇱 Польша",
-      "gl": "PL",
-      "ping_ms": 6022,
-      "network": "TCP",
-      "sni": "ae1.nfnpx.online"
-    },
-    {
-      "country": "🎮 Discord+YT • 🌍 EU",
-      "gl": "EU",
-      "ping_ms": 6766,
-      "network": "TCP",
-      "sni": "by1.nfnpx.online"
+      "sni": "de.cdn77.icu"
     }
   ]
 }

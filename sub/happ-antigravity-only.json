@@ -1,0 +1,188 @@
+[
+  {
+    "remarks": "🤖 ТОЛЬКО Antigravity • 🇸🇪 Швеция #1 (остальное напрямую)",
+    "log": { "loglevel": "warning" },
+    "dns": {
+      "queryStrategy": "UseIP",
+      "servers": [
+        {
+          "address": "1.1.1.1",
+          "domains": [
+            "domain:googleapis.com",
+            "domain:antigravity.google",
+            "domain:gemini.google.com",
+            "domain:aistudio.google.com",
+            "domain:accounts.google.com",
+            "domain:gstatic.com",
+            "domain:googleusercontent.com"
+          ]
+        },
+        "localhost"
+      ]
+    },
+    "inbounds": [
+      {
+        "tag": "socks",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": { "udp": true },
+        "sniffing": { "enabled": true, "destOverride": ["http", "tls", "quic"], "routeOnly": true }
+      },
+      {
+        "tag": "http",
+        "listen": "127.0.0.1",
+        "port": 10809,
+        "protocol": "http",
+        "sniffing": { "enabled": true, "destOverride": ["http", "tls", "quic"], "routeOnly": true }
+      }
+    ],
+    "outbounds": [
+      { "tag": "direct", "protocol": "freedom" },
+      {
+        "tag": "proxy",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "6d0d3ct.se5.h1clayd.shop",
+              "port": 443,
+              "users": [{ "id": "2d0e52a0-2600-46a2-9b98-14ac868ce341", "encryption": "none" }]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "6d0d3ct.se5.h1clayd.shop",
+            "fingerprint": "chrome",
+            "publicKey": "N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k",
+            "shortId": "5d790b096b251cd7",
+            "spiderX": "/"
+          }
+        }
+      },
+      { "tag": "block", "protocol": "blackhole" }
+    ],
+    "routing": {
+      "domainMatcher": "hybrid",
+      "domainStrategy": "IPIfNonMatch",
+      "rules": [
+        {
+          "type": "field",
+          "domain": [
+            "domain:daily-cloudcode-pa.googleapis.com",
+            "domain:cloudcode-pa.googleapis.com",
+            "domain:generativelanguage.googleapis.com",
+            "domain:aiplatform.googleapis.com",
+            "domain:oauth2.googleapis.com",
+            "domain:googleapis.com",
+            "domain:antigravity.google",
+            "domain:gemini.google.com",
+            "domain:aistudio.google.com",
+            "domain:makersuite.google.com",
+            "domain:accounts.google.com",
+            "domain:gstatic.com",
+            "domain:googleusercontent.com"
+          ],
+          "outboundTag": "proxy"
+        },
+        { "type": "field", "network": "tcp,udp", "outboundTag": "direct" }
+      ]
+    }
+  },
+  {
+    "remarks": "🤖 ТОЛЬКО Antigravity • 🌍 Резерв #2 (остальное напрямую)",
+    "log": { "loglevel": "warning" },
+    "dns": {
+      "queryStrategy": "UseIP",
+      "servers": [
+        {
+          "address": "1.1.1.1",
+          "domains": [
+            "domain:googleapis.com",
+            "domain:antigravity.google",
+            "domain:gemini.google.com",
+            "domain:aistudio.google.com",
+            "domain:accounts.google.com",
+            "domain:gstatic.com",
+            "domain:googleusercontent.com"
+          ]
+        },
+        "localhost"
+      ]
+    },
+    "inbounds": [
+      {
+        "tag": "socks",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": { "udp": true },
+        "sniffing": { "enabled": true, "destOverride": ["http", "tls", "quic"], "routeOnly": true }
+      },
+      {
+        "tag": "http",
+        "listen": "127.0.0.1",
+        "port": 10809,
+        "protocol": "http",
+        "sniffing": { "enabled": true, "destOverride": ["http", "tls", "quic"], "routeOnly": true }
+      }
+    ],
+    "outbounds": [
+      { "tag": "direct", "protocol": "freedom" },
+      {
+        "tag": "proxy",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "eu124.cdn77.icu",
+              "port": 20075,
+              "users": [{ "id": "1c5bd7a5-319e-47fa-9454-e60e6acb8f39", "encryption": "none" }]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "af2.cdn77.icu",
+            "fingerprint": "firefox",
+            "publicKey": "EltWI8AOqkN8lMjRycweRRoFRah5hu6xiKtgBmQOdE8",
+            "shortId": "1ed136481e0ede74",
+            "spiderX": "/"
+          }
+        }
+      },
+      { "tag": "block", "protocol": "blackhole" }
+    ],
+    "routing": {
+      "domainMatcher": "hybrid",
+      "domainStrategy": "IPIfNonMatch",
+      "rules": [
+        {
+          "type": "field",
+          "domain": [
+            "domain:daily-cloudcode-pa.googleapis.com",
+            "domain:cloudcode-pa.googleapis.com",
+            "domain:generativelanguage.googleapis.com",
+            "domain:aiplatform.googleapis.com",
+            "domain:oauth2.googleapis.com",
+            "domain:googleapis.com",
+            "domain:antigravity.google",
+            "domain:gemini.google.com",
+            "domain:aistudio.google.com",
+            "domain:makersuite.google.com",
+            "domain:accounts.google.com",
+            "domain:gstatic.com",
+            "domain:googleusercontent.com"
+          ],
+          "outboundTag": "proxy"
+        },
+        { "type": "field", "network": "tcp,udp", "outboundTag": "direct" }
+      ]
+    }
+  }
+]
