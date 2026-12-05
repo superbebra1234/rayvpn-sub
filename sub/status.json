@@ -1,25 +1,18 @@
 {
-  "updated_at": "2026-12-05 12:05 UTC",
-  "count": 3,
+  "updated_at": "2026-12-05 13:05 UTC",
+  "count": 2,
   "nodes": [
     {
-      "country": "🇪🇪 Эстония",
-      "gl": "EE",
-      "ping_ms": 151,
-      "network": "GRPC",
-      "sni": "es.vilarisvpn.com"
-    },
-    {
-      "country": "🇺🇸 США",
+      "country": "🇺🇸 США (Discord + Gemini + Antigravity)",
       "gl": "US",
-      "ping_ms": 940,
+      "ping_ms": 439,
       "network": "TCP",
       "sni": "vpn-4b16.al1.wcloud.pw"
     },
     {
-      "country": "🇭🇷 Хорватия",
+      "country": "🇭🇷 Хорватия (Discord + Gemini + Antigravity)",
       "gl": "HR",
-      "ping_ms": 1847,
+      "ping_ms": 1041,
       "network": "TCP",
       "sni": "eu124.cdn77.icu"
     }
